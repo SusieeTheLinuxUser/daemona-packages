@@ -3,18 +3,18 @@
 Handoff notes for coding agents. User-facing docs are in README.md.
 
 ## What this is
-- The Daemona pacman repo, served by GitHub Pages from the `gh-pages` branch (the default and only branch).
+- The Daemona pacman repo, served by GitHub Pages from the `gh-pages` branch (the default and only branch; a pure hosting branch, so there is no `dev`/prod flow here). Ruleset "Protect gh-pages": no deletion, no force push.
 - No source code lives here. Packages are built from the private `my-agent-os` repo by its
   `.github/workflows/packages.yml` (runs on `pkg-v*` tags), signed, added to the repo database with `repo-add`,
-  and pushed here with a deploy key.
+  and pushed here with a deploy key. See that repo's AGENTS.md, "Package repo".
 
 ## Files
 - `daemona-*.pkg.tar.zst` + `.sig`: the signed packages (`daemona`, `daemona-keyring`). Only the latest version is kept.
 - `daemona.db`, `daemona.files` (+ `.tar.gz` and `.sig`): the signed repo database. Real files, not symlinks:
-  Pages can't serve the symlinks `repo-add` makes.
+  Pages can't serve the symlinks `repo-add` makes. File names must not contain `:` (no epochs).
 - `daemona.gpg`: the public signing key (fingerprint in README.md).
 - `.nojekyll`: tells Pages to serve the files as they are.
-- `README.md`, `AGENTS.md`, `CONTRIBUTING.md`: docs. The publisher commits with `git add -A` on top of this
+- `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`: docs, edited by hand. The publisher commits with `git add -A` on top of this
   branch, so these hand-written files survive each publish.
 
 ## Rules
