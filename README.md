@@ -23,3 +23,7 @@ Server = https://susieethelinuxuser.github.io/daemona-packages
 ```
 
 then `sudo pacman -Syu daemona`.
+
+## License
+
+All rights reserved, but you may download and install these packages with pacman to run Daemona. See [LICENSE](LICENSE).
